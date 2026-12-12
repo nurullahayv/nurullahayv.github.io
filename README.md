@@ -16,7 +16,10 @@ tüm şemaları ve kuralları içerir; `/add-content` komutu da kullanılabilir.
 ## Yapı
 
 ```
-index.md, en/index.md Ders notları listesi (ana sayfa)  → /  ve  /en/
+index.md, en/index.md Ana sayfa (layout: home)        → /  ve  /en/
+_data/profile.yml     Biyografi, kurum, özgeçmiş
+_data/short_notes.yml Ana sayfadaki kısa notlar
+notes.md, en/notes.md Ders notları listesi     → /notes/
 _notes/               Ders notları             → /notes/<slug>/
 _thoughts/            Düşünceler (blog)        → /thoughts/
 _data/papers.yml      Yayınlar                 → /papers/

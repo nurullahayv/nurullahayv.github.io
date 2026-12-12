@@ -1,8 +1,7 @@
 ---
-title: Lecture Notes
-subtitle: Course and self-study notes — written up, scanned or uploaded as PDFs.
+layout: home
+title: Nurullah Ayvalık
 permalink: /en/
 lang: en
+alt_url: /
 ---
-
-{% include list-notes.html lang="en" %}

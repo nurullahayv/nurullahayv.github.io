@@ -18,6 +18,7 @@ Kullanıcının isteğinden çıkar. Belirsizse `AskUserQuestion` ile sor:
 |-----|-------|--------|
 | Blog yazısı / deneme | `_thoughts/<slug>.md` | `content/templates/thought.md` |
 | Ders notu (Lecture Notes) | `_notes/<slug>.md` | `content/templates/note.md` |
+| Kısa not (1–2 cümle, ana sayfada) | `_data/short_notes.yml` (kayıt ekle) | dosyanın başındaki açıklama |
 | Yayın / makale | `_data/papers.yml` (sona ekle) | `content/templates/paper.yml` |
 | Test (etkileşimli) | `_data/quizzes/<ad>.yml` + `_notes/<ad>-testi.md` (`layout: quiz`) | `content/templates/quiz.yml` |
 

@@ -3,6 +3,10 @@
 
 tr:
   home_url: /
+  notes_url: /notes/
+  cv: Özgeçmiş
+  email: E-posta
+  more: Devamı
   other_lang: en
   other_lang_label: English
   skip: İçeriğe geç
@@ -58,6 +62,10 @@ tr:
 
 en:
   home_url: /en/
+  notes_url: /en/notes/
+  cv: Curriculum vitae
+  email: Email
+  more: Read more
   other_lang: tr
   other_lang_label: Türkçe
   skip: Skip to content

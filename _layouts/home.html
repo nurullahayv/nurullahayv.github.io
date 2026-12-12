@@ -1,0 +1,128 @@
+---
+layout: default
+---
+{%- comment -%}
+  Ana sayfa: isim, kısa biyografi, kurum, açılır özgeçmiş ve kısa notlar.
+  Metinler _data/profile.yml ve _data/short_notes.yml dosyalarından gelir.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: "tr" -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign p = site.data.profile -%}
+{%- assign prefix = "" -%}{%- if lang == "en" -%}{%- assign prefix = "/en" -%}{%- endif -%}
+{%- assign cv_file = site.static_files | where: "path", p.cv_pdf | first -%}
+
+<div class="home">
+  <header class="home-head">
+    <h1 class="home-name reveal">{{ site.author.name }}</h1>
+    <p class="home-bio reveal">{{ p.bio[lang] }}</p>
+    <p class="home-affil reveal">{{ p.affiliation[lang] }}</p>
+
+    <details class="cv reveal">
+      <summary>{{ t.cv }}</summary>
+      <ol class="cv-list">
+        {%- for row in p.cv -%}
+        <li><span class="cv-when">{{ row.when }}</span><span>{{ row[lang] }}</span></li>
+        {%- endfor -%}
+      </ol>
+      {%- if cv_file -%}
+      <p class="cv-pdf"><a href="{{ p.cv_pdf | relative_url }}" target="_blank" rel="noopener">PDF ↗</a></p>
+      {%- endif -%}
+    </details>
+
+    <p class="home-links reveal">
+      <a href="{{ prefix | append: '/papers/' | relative_url }}">{{ t.nav.papers }}</a>
+      <a href="{{ prefix | append: '/notes/' | relative_url }}">{{ t.nav.notes }}</a>
+      {%- if site.thoughts.size > 0 %}
+      <a href="{{ prefix | append: '/thoughts/' | relative_url }}">{{ t.nav.thoughts }}</a>
+      {%- endif %}
+      <span class="sep" aria-hidden="true"></span>
+      {%- if site.social.scholar %}<a href="{{ site.social.scholar }}" rel="me noopener" target="_blank">Scholar</a>{% endif %}
+      {%- if site.social.github %}<a href="https://github.com/{{ site.social.github }}" rel="me noopener" target="_blank">GitHub</a>{% endif %}
+      {%- if site.social.linkedin %}<a href="{{ site.social.linkedin }}" rel="me noopener" target="_blank">LinkedIn</a>{% endif %}
+      {%- if site.social.email %}<a href="mailto:{{ site.social.email }}">{{ t.email }}</a>{% endif %}
+    </p>
+  </header>
+
+  <canvas class="wave" aria-hidden="true"></canvas>
+
+  {%- assign notes = site.data.short_notes | sort: "date" | reverse -%}
+  <ol class="jots">
+    {%- for n in notes -%}
+    {%- assign text = n.text -%}
+    {%- if lang == "en" and n.text_en -%}{%- assign text = n.text_en -%}{%- endif -%}
+    <li class="jot">
+      <time datetime="{{ n.date | date: '%Y-%m-%d' }}">{% include fmt-date.html date=n.date lang=lang %}</time>
+      <p>{{ text }}{% if n.link %} <a class="jot-link" href="{{ n.link | relative_url }}" aria-label="{{ t.more }}">→</a>{% endif %}</p>
+    </li>
+    {%- else -%}
+    <li class="jot jot-empty"><p>{{ t.empty }}</p></li>
+    {%- endfor -%}
+  </ol>
+</div>
+
+<script>
+(function () {
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Notlar ekrana girdikçe belirsin. */
+  var items = document.querySelectorAll('.jot');
+  if (still || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  /* Ayraç: birkaç sinüsün toplamından oluşan, yavaşça kayan ince bir eğri. */
+  var c = document.querySelector('.wave');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), w = 0, h = 0, dpr = 1, color = '#D97757', visible = true;
+
+  function size() {
+    dpr = window.devicePixelRatio || 1;
+    w = c.clientWidth; h = c.clientHeight;
+    c.width = w * dpr; c.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    color = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || color;
+  }
+
+  function draw(time) {
+    var s = time * 0.00012;
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+    for (var k = 0; k < 3; k++) {
+      ctx.globalAlpha = k === 0 ? 0.85 : 0.22;
+      ctx.beginPath();
+      for (var x = 0; x <= w; x += 2) {
+        var u = x / w;
+        var env = Math.sin(Math.PI * u);              /* uçlarda sönen zarf */
+        var y = Math.sin(u * 7.0 + s * 2.1 + k * 0.9) * 0.55
+              + Math.sin(u * 13.0 - s * 1.3 + k * 1.7) * 0.30
+              + Math.sin(u * 3.0 + s * 0.7) * 0.40;
+        var py = h / 2 + y * env * (h * 0.32);
+        if (x === 0) ctx.moveTo(x, py); else ctx.lineTo(x, py);
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function loop(time) {
+    if (visible) draw(time);
+    requestAnimationFrame(loop);
+  }
+
+  size();
+  window.addEventListener('resize', size);
+  if (still) { draw(0); return; }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(c);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>

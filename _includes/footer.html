@@ -1,21 +1,3 @@
 <footer class="site-footer">
-  <ul class="social">
-    {%- if site.social.github -%}
-      <li><a href="https://github.com/{{ site.social.github }}" rel="me noopener" target="_blank">GitHub</a></li>
-    {%- endif -%}
-    {%- if site.social.linkedin -%}
-      <li><a href="{{ site.social.linkedin }}" rel="me noopener" target="_blank">LinkedIn</a></li>
-    {%- endif -%}
-    {%- if site.social.scholar -%}
-      <li><a href="{{ site.social.scholar }}" rel="me noopener" target="_blank">Scholar</a></li>
-    {%- endif -%}
-    {%- if site.social.x -%}
-      <li><a href="https://x.com/{{ site.social.x }}" rel="me noopener" target="_blank">X</a></li>
-    {%- endif -%}
-    {%- if site.social.email -%}
-      <li><a href="mailto:{{ site.social.email }}">{% if page.lang == "en" %}Email{% else %}E-posta{% endif %}</a></li>
-    {%- endif -%}
-    <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
-  </ul>
-  <p class="colophon">© {{ site.time | date: "%Y" }} {{ site.author.name }}</p>
+  <p class="colophon">© {{ site.time | date: "%Y" }} {{ site.author.name }} · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
 </footer>

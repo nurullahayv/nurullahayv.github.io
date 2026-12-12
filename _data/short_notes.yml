@@ -1,0 +1,19 @@
+# Kısa notlar — ana sayfada tarih sırasıyla (yeniden eskiye) görünür.
+# Her not bir ya da iki cümledir. Yeni not eklemek için listenin herhangi bir yerine
+# bir kayıt ekle; sıralamayı sayfa kendisi yapar.
+#
+#   - date: 2026-12-12        zorunlu, YYYY-MM-DD
+#     text: "Türkçe not."     zorunlu
+#     text_en: "English."     isteğe bağlı; yoksa İngilizce sayfada Türkçe hâli görünür
+#     link: /notes/...        isteğe bağlı; notun sonuna küçük bir ok bağlantısı ekler
+#
+# TODO: Aşağıdaki iki kayıt yer tutucudur, kendi notlarınla değiştir.
+
+- date: 2026-12-12
+  text: "Bir şeyi anladığımı sanmakla gerçekten anlamak arasındaki farkı en hızlı yazarken görüyorum. Cümle kurulmuyorsa düşünce de kurulmamıştır."
+  text_en: "Writing is where I most quickly see the gap between thinking I understand something and actually understanding it. If the sentence won't form, neither has the thought."
+
+- date: 2026-08-25
+  text: "Politika gradyanı üzerine ders notlarımı derledim."
+  text_en: "I compiled my lecture notes on policy gradients."
+  link: /notes/policy-gradients/

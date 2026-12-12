@@ -10,7 +10,10 @@ Site: <https://nurullahayv.github.io>
 
 | Ne                        | Nereye                | Biçim              | URL                    |
 |---------------------------|-----------------------|--------------------|------------------------|
-| Ders notları (ana sayfa)  | `_notes/*.md`         | Markdown + PDF/JPG | `/` (liste), `/notes/<slug>/` |
+| Ana sayfa (isim, biyografi, kurum, özgeçmiş) | `_data/profile.yml` | YAML | `/` |
+| Kısa notlar (1–2 cümle, ana sayfada) | `_data/short_notes.yml` | YAML kaydı | `/` |
+| PDF özgeçmiş              | `assets/cv.pdf`       | dosya              | dosya varsa ana sayfada bağlantı çıkar |
+| Ders notları              | `_notes/*.md`         | Markdown + PDF/JPG | `/notes/` (liste), `/notes/<slug>/` |
 | Düşünceler (blog)         | `_thoughts/*.md`      | Markdown           | `/thoughts/<slug>/`    |
 | Yayınlar                  | `_data/papers.yml`    | YAML kaydı         | `/papers/` (liste)     |
 | Arayüz metinleri (TR/EN)  | `_data/i18n.yml`      | YAML               | —                      |
@@ -18,8 +21,13 @@ Site: <https://nurullahayv.github.io>
 | PDF / HTML / taranmış notlar | `assets/notes/`    | dosya              | `/assets/notes/<dosya>` |
 | Görseller                 | `assets/img/`         | dosya              | —                      |
 
-Site iki dillidir: Türkçe sayfalar kökte (`/`, `/thoughts/`, `/papers/`), İngilizce
-sayfalar `/en/` altında (`en/index.md`, `en/thoughts.html`, `en/papers.html`).
+Site iki dillidir: Türkçe sayfalar kökte (`/`, `/notes/`, `/thoughts/`, `/papers/`), İngilizce
+sayfalar `/en/` altında (`en/index.md`, `en/notes.md`, `en/thoughts.html`, `en/papers.html`).
+
+Ana sayfa bilerek sadedir: `_layouts/home.html` isim, biyografi, kurum, açılır özgeçmiş,
+tek satırlık bağlantılar ve kısa notlardan oluşur; başlık (h2) kullanılmaz. Üst şeritte
+yalnızca isim (alt sayfalarda) ve dil bağlantısı vardır. Ders notları, yayınlar ve
+düşünceler sayfalarına ana sayfadaki bağlantı satırından gidilir.
 Listeleme mantığı `_includes/list-*.html` içinde ortaktır; arayüz metinleri
 `_data/i18n.yml`'dedir. Bu sitede "About" ve "Projects" sayfaları yoktur.
 
@@ -114,6 +122,16 @@ sonunda **Diğer / Other** başlığı altına düşer.
 
 Yeni kategori gerekiyorsa `_config.yml > note_categories` listesine `key`,
 `name_tr` ve `name_en` alanlarıyla ekle — başka hiçbir yeri değiştirmen gerekmez.
+
+### `_data/short_notes.yml`  (Kısa notlar)
+Her kayıt bir ya da iki cümlelik bir nottur; ana sayfada yeniden eskiye sıralanır.
+`date` (`YYYY-MM-DD`) ve `text` zorunlu. `text_en` (İngilizce sayfada gösterilir, yoksa
+Türkçe hâli görünür) ve `link` (notun sonuna küçük bir ok bağlantısı ekler) isteğe bağlı.
+Kullanıcı "kısa not ekle", "ana sayfaya bir not düş" derse buraya kayıt eklenir.
+
+### `_data/profile.yml`
+`bio`, `affiliation` ve `cv` satırlarının `tr`/`en` hâlleri buradadır. `cv_pdf` yolundaki
+dosya depoda varsa açılır özgeçmişin altında "PDF" bağlantısı çıkar.
 
 ### `_data/papers.yml`
 `title` ve `year` zorunlu. `authors`, `venue`, `month`, `abstract`, `links` opsiyonel.

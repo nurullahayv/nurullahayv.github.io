@@ -1,8 +1,7 @@
 ---
-title: Ders Notları
-subtitle: Ders ve kendi çalışma notlarım — yazı, PDF ya da tarama olarak.
+layout: home
+title: Nurullah Ayvalık
 permalink: /
 lang: tr
+alt_url: /en/
 ---
-
-{% include list-notes.html lang="tr" %}

@@ -1,0 +1,31 @@
+# Ana sayfanın üst kısmı: kısa biyografi, kurum ve özgeçmiş.
+# Her metnin Türkçe (tr) ve İngilizce (en) hâli vardır.
+
+bio:
+  tr: >-
+    Pekiştirmeli öğrenme üzerine çalışıyorum; ilgim büyük dil modellerinin
+    eğitim sonrası aşamasına ve çok ajanlı öğrenmeye uzanıyor.
+  en: >-
+    I work on reinforcement learning, with an interest that extends to
+    post-training of large language models and multi-agent learning.
+
+affiliation:
+  tr: "Araştırma Görevlisi · Devreler ve Sistemler Anabilim Dalı, Elektrik-Elektronik Mühendisliği, Bursa Uludağ Üniversitesi"
+  en: "Research Assistant · Circuits and Systems Division, Electrical & Electronics Engineering, Bursa Uludağ University"
+
+# PDF özgeçmiş. Dosyayı bu yola koyarsan ana sayfada "PDF" bağlantısı kendiliğinden çıkar;
+# dosya yoksa bağlantı gösterilmez.
+cv_pdf: /assets/cv.pdf
+
+# Açılır özgeçmiş satırları (yeniden eskiye). `when` boş bırakılabilir.
+# TODO: Yılları ve yüksek lisansın kurumunu doldur.
+cv:
+  - when: ""
+    tr: "Araştırma Görevlisi, Bursa Uludağ Üniversitesi"
+    en: "Research Assistant, Bursa Uludağ University"
+  - when: ""
+    tr: "Yüksek Lisans, Elektrik-Elektronik Mühendisliği"
+    en: "M.Sc., Electrical & Electronics Engineering"
+  - when: ""
+    tr: "Lisans, Ankara Yıldırım Beyazıt Üniversitesi"
+    en: "B.Sc., Ankara Yıldırım Beyazıt University"
