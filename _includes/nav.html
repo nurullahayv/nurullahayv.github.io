@@ -1,22 +1,11 @@
 {%- comment -%}
   Sade üst şerit: solda isim (ana sayfaya döner), sağda dil bağlantısı.
   Çevirisi olan bir sayfada front matter'a `alt_url` yazılırsa dil bağlantısı
-  doğrudan oraya gider; yoksa karşı dilin ilgili liste sayfasına gider.
+  doğrudan oraya gider; yoksa karşı dilin ana sayfasına gider.
 {%- endcomment -%}
 {%- assign t = site.data.i18n[page.lang] -%}
 {%- assign other = site.data.i18n[t.other_lang] -%}
-{%- assign prefix = "" -%}{%- if t.other_lang == "en" -%}{%- assign prefix = "/en" -%}{%- endif -%}
-{%- if page.alt_url -%}
-  {%- assign switch_url = page.alt_url -%}
-{%- elsif page.collection == "notes" -%}
-  {%- assign switch_url = prefix | append: "/notes/" -%}
-{%- elsif page.collection == "thoughts" -%}
-  {%- assign switch_url = prefix | append: "/thoughts/" -%}
-{%- elsif page.url contains "/papers/" -%}
-  {%- assign switch_url = prefix | append: "/papers/" -%}
-{%- else -%}
-  {%- assign switch_url = other.home_url -%}
-{%- endif -%}
+{%- assign switch_url = page.alt_url | default: other.home_url -%}
 {%- assign is_home = false -%}{%- if page.layout == "home" -%}{%- assign is_home = true -%}{%- endif -%}
 
 <header class="site-header{% if is_home %} is-home{% endif %}">

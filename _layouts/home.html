@@ -2,13 +2,12 @@
 layout: default
 ---
 {%- comment -%}
-  Ana sayfa: isim, kısa biyografi, kurum, açılır özgeçmiş ve kısa notlar.
+  Ana sayfa: isim, kısa biyografi, kurum, açılır "Hakkımda", bağlantılar ve kısa notlar.
   Metinler _data/profile.yml ve _data/short_notes.yml dosyalarından gelir.
 {%- endcomment -%}
 {%- assign lang = page.lang | default: "tr" -%}
 {%- assign t = site.data.i18n[lang] -%}
 {%- assign p = site.data.profile -%}
-{%- assign prefix = "" -%}{%- if lang == "en" -%}{%- assign prefix = "/en" -%}{%- endif -%}
 {%- assign cv_file = site.static_files | where: "path", p.cv_pdf | first -%}
 
 <div class="home">
@@ -17,25 +16,13 @@ layout: default
     <p class="home-bio reveal">{{ p.bio[lang] }}</p>
     <p class="home-affil reveal">{{ p.affiliation[lang] }}</p>
 
-    <details class="cv reveal">
-      <summary>{{ t.cv }}</summary>
-      <ol class="cv-list">
-        {%- for row in p.cv -%}
-        <li><span class="cv-when">{{ row.when }}</span><span>{{ row[lang] }}</span></li>
-        {%- endfor -%}
-      </ol>
-      {%- if cv_file -%}
-      <p class="cv-pdf"><a href="{{ p.cv_pdf | relative_url }}" target="_blank" rel="noopener">PDF ↗</a></p>
-      {%- endif -%}
+    <details class="about reveal">
+      <summary>{{ t.about }}</summary>
+      <div class="about-body">{{ p.about[lang] | markdownify }}</div>
     </details>
 
     <p class="home-links reveal">
-      <a href="{{ prefix | append: '/papers/' | relative_url }}">{{ t.nav.papers }}</a>
-      <a href="{{ prefix | append: '/notes/' | relative_url }}">{{ t.nav.notes }}</a>
-      {%- if site.thoughts.size > 0 %}
-      <a href="{{ prefix | append: '/thoughts/' | relative_url }}">{{ t.nav.thoughts }}</a>
-      {%- endif %}
-      <span class="sep" aria-hidden="true"></span>
+      {%- if cv_file %}<a href="{{ p.cv_pdf | relative_url }}" target="_blank" rel="noopener">CV</a>{% endif %}
       {%- if site.social.scholar %}<a href="{{ site.social.scholar }}" rel="me noopener" target="_blank">Scholar</a>{% endif %}
       {%- if site.social.github %}<a href="https://github.com/{{ site.social.github }}" rel="me noopener" target="_blank">GitHub</a>{% endif %}
       {%- if site.social.linkedin %}<a href="{{ site.social.linkedin }}" rel="me noopener" target="_blank">LinkedIn</a>{% endif %}

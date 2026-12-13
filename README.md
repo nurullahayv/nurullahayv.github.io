@@ -1,6 +1,6 @@
 # nurullahayv.github.io
 
-Kişisel site — ders notları, yazılar ve yayınlar. Türkçe (ana dil) ve İngilizce.
+Kişisel site — tek sayfa: kısa biyografi, Hakkımda, CV bağlantısı ve kısa notlar. Türkçe (ana dil) ve İngilizce.
 Jekyll ile yazılmış, GitHub Pages tarafından otomatik derleniyor.
 
 **<https://nurullahayv.github.io>**
@@ -19,12 +19,11 @@ tüm şemaları ve kuralları içerir; `/add-content` komutu da kullanılabilir.
 index.md, en/index.md Ana sayfa (layout: home)        → /  ve  /en/
 _data/profile.yml     Biyografi, kurum, özgeçmiş
 _data/short_notes.yml Ana sayfadaki kısa notlar
-notes.md, en/notes.md Ders notları listesi     → /notes/
-_notes/               Ders notları             → /notes/<slug>/
-_thoughts/            Düşünceler (blog)        → /thoughts/
-_data/papers.yml      Yayınlar                 → /papers/
+_notes/               Ders notları (liste yok) → /notes/<slug>/
+_thoughts/            Düşünceler (liste yok)   → /thoughts/<slug>/
+_data/papers.yml      Yayınlar (şu an gösterilmiyor)
 _data/i18n.yml        Arayüz metinleri (TR/EN)
-en/                   İngilizce liste sayfaları → /en/...
+en/index.md           İngilizce ana sayfa      → /en/
 assets/notes/         PDF ve taranmış notlar
 assets/css/main.css   Tema (renkler en üstteki :root bloğunda)
 content/templates/    Kopyala-yapıştır içerik şablonları

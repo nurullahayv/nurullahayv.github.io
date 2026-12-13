@@ -10,26 +10,26 @@ Site: <https://nurullahayv.github.io>
 
 | Ne                        | Nereye                | Biçim              | URL                    |
 |---------------------------|-----------------------|--------------------|------------------------|
-| Ana sayfa (isim, biyografi, kurum, özgeçmiş) | `_data/profile.yml` | YAML | `/` |
+| Ana sayfa (isim, biyografi, kurum, Hakkımda) | `_data/profile.yml` | YAML | `/` |
 | Kısa notlar (1–2 cümle, ana sayfada) | `_data/short_notes.yml` | YAML kaydı | `/` |
-| PDF özgeçmiş              | `assets/cv.pdf`       | dosya              | dosya varsa ana sayfada bağlantı çıkar |
-| Ders notları              | `_notes/*.md`         | Markdown + PDF/JPG | `/notes/` (liste), `/notes/<slug>/` |
-| Düşünceler (blog)         | `_thoughts/*.md`      | Markdown           | `/thoughts/<slug>/`    |
-| Yayınlar                  | `_data/papers.yml`    | YAML kaydı         | `/papers/` (liste)     |
+| PDF özgeçmiş (CV)         | `assets/cv.pdf`       | dosya              | dosya varsa ana sayfada "CV" bağlantısı çıkar |
+| Ders notları              | `_notes/*.md`         | Markdown + PDF/JPG | `/notes/<slug>/` (liste sayfası yok) |
+| Düşünceler (blog)         | `_thoughts/*.md`      | Markdown           | `/thoughts/<slug>/` (liste sayfası yok) |
+| Yayınlar                  | `_data/papers.yml`    | YAML kaydı         | şu an hiçbir sayfada gösterilmiyor |
 | Arayüz metinleri (TR/EN)  | `_data/i18n.yml`      | YAML               | —                      |
 | Testler (soru listesi)    | `_data/quizzes/*.yml` | YAML               | bir `_notes/` sayfası üzerinden |
 | PDF / HTML / taranmış notlar | `assets/notes/`    | dosya              | `/assets/notes/<dosya>` |
 | Görseller                 | `assets/img/`         | dosya              | —                      |
 
-Site iki dillidir: Türkçe sayfalar kökte (`/`, `/notes/`, `/thoughts/`, `/papers/`), İngilizce
-sayfalar `/en/` altında (`en/index.md`, `en/notes.md`, `en/thoughts.html`, `en/papers.html`).
+Site iki dillidir: Türkçe ana sayfa `/`, İngilizcesi `/en/` (`index.md`, `en/index.md`).
 
-Ana sayfa bilerek sadedir: `_layouts/home.html` isim, biyografi, kurum, açılır özgeçmiş,
-tek satırlık bağlantılar ve kısa notlardan oluşur; başlık (h2) kullanılmaz. Üst şeritte
-yalnızca isim (alt sayfalarda) ve dil bağlantısı vardır. Ders notları, yayınlar ve
-düşünceler sayfalarına ana sayfadaki bağlantı satırından gidilir.
-Listeleme mantığı `_includes/list-*.html` içinde ortaktır; arayüz metinleri
-`_data/i18n.yml`'dedir. Bu sitede "About" ve "Projects" sayfaları yoktur.
+Site bilerek tek sayfalıktır: `_layouts/home.html` isim, biyografi, kurum, açılır
+"Hakkımda" metni, tek satırlık bağlantılar (CV, Scholar, GitHub, LinkedIn, E-posta) ve
+kısa notlardan oluşur; başlık (h2) kullanılmaz. Ders notları, yayınlar ve düşünceler için
+**liste sayfası ve menü bağlantısı yoktur**; bunları kullanıcı açıkça istemedikçe geri
+ekleme. Tek tek not ve yazı sayfaları yine üretilir ve kısa notların `link` alanıyla
+bağlanabilir; bu sayfalardaki geri bağlantı ana sayfaya döner. Arayüz metinleri
+`_data/i18n.yml`'dedir. Ayrı "About" ve "Projects" sayfaları yoktur.
 
 Şablonlar `content/templates/` içindedir. Yeni içerik eklerken **her zaman ilgili
 şablondan başla** — alan adları ve zorunlu alanlar orada tanımlı.
@@ -89,7 +89,7 @@ Yukarıdakilerin tümü, artı:
 
 | Alan       | Zorunlu | Not |
 |------------|---------|-----|
-| `category` | hayır   | `sayisal`, `rl`, `dl`, `llm` veya `math` — ana sayfadaki gruplama |
+| `category` | hayır   | `sayisal`, `rl`, `dl`, `llm` veya `math` — not sayfasının üstünde etiket olarak görünür |
 | `order`    | hayır   | Kategori içindeki sıra (ör. bölüm numarası). `order` olan notlar küçükten büyüğe öne dizilir, olmayanlar tarihe göre (yeniden eskiye) arkadan gelir |
 | `pdf`      | hayır   | tek dosya yolu — sayfaya gömülür + indirme butonu |
 | `html`     | hayır   | kendi içinde çalışan tek bir `.html` dosyasının yolu — sayfaya geniş bir iframe olarak gömülür + "Tam ekranda aç" butonu |
@@ -130,8 +130,9 @@ Türkçe hâli görünür) ve `link` (notun sonuna küçük bir ok bağlantısı
 Kullanıcı "kısa not ekle", "ana sayfaya bir not düş" derse buraya kayıt eklenir.
 
 ### `_data/profile.yml`
-`bio`, `affiliation` ve `cv` satırlarının `tr`/`en` hâlleri buradadır. `cv_pdf` yolundaki
-dosya depoda varsa açılır özgeçmişin altında "PDF" bağlantısı çıkar.
+`bio`, `affiliation` ve `about` (açılır "Hakkımda" metni, paragraflar boş satırla ayrılır)
+alanlarının `tr`/`en` hâlleri buradadır. `cv_pdf` yolundaki dosya depoda varsa bağlantı
+satırının başında "CV" bağlantısı çıkar; yoksa gösterilmez.
 
 ### `_data/papers.yml`
 `title` ve `year` zorunlu. `authors`, `venue`, `month`, `abstract`, `links` opsiyonel.

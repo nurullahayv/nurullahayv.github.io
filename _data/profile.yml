@@ -13,19 +13,16 @@ affiliation:
   tr: "Araştırma Görevlisi · Devreler ve Sistemler Anabilim Dalı, Elektrik-Elektronik Mühendisliği, Bursa Uludağ Üniversitesi"
   en: "Research Assistant · Circuits and Systems Division, Electrical & Electronics Engineering, Bursa Uludağ University"
 
-# PDF özgeçmiş. Dosyayı bu yola koyarsan ana sayfada "PDF" bağlantısı kendiliğinden çıkar;
-# dosya yoksa bağlantı gösterilmez.
+# Ana sayfadaki "CV" bağlantısı bu dosyaya gider. Dosya depoda yoksa bağlantı gösterilmez.
 cv_pdf: /assets/cv.pdf
 
-# Açılır özgeçmiş satırları (yeniden eskiye). `when` boş bırakılabilir.
-# TODO: Yılları ve yüksek lisansın kurumunu doldur.
-cv:
-  - when: ""
-    tr: "Araştırma Görevlisi, Bursa Uludağ Üniversitesi"
-    en: "Research Assistant, Bursa Uludağ University"
-  - when: ""
-    tr: "Yüksek Lisans, Elektrik-Elektronik Mühendisliği"
-    en: "M.Sc., Electrical & Electronics Engineering"
-  - when: ""
-    tr: "Lisans, Ankara Yıldırım Beyazıt Üniversitesi"
-    en: "B.Sc., Ankara Yıldırım Beyazıt University"
+# "Hakkımda" başlığına tıklanınca açılan metin. Paragrafları boş bir satırla ayır.
+about:
+  tr: |-
+    Bursa Uludağ Üniversitesi Elektrik-Elektronik Mühendisliği Bölümü'nde, Devreler ve Sistemler Anabilim Dalı'nda araştırma görevlisiyim; derslerde asistanlık da yapıyorum. Lisansımı Ankara Yıldırım Beyazıt Üniversitesi'nde okudum, yüksek lisansımı tamamladım.
+
+    Şimdiye kadar yapay zekânın uygulamalarına dair çalışmalar yazdım. İlgim artık pekiştirmeli öğrenmenin kendisine yöneliyor. Bu sayfada, öğrenirken aklımda kalanları kısa notlar hâlinde tutuyorum.
+  en: |-
+    I am a research assistant in the Circuits and Systems Division of the Department of Electrical & Electronics Engineering at Bursa Uludağ University, where I also assist with teaching. I studied for my bachelor's degree at Ankara Yıldırım Beyazıt University and have completed my master's degree.
+
+    So far I have written on applications of artificial intelligence. My interest is now turning to reinforcement learning itself. On this page I keep short notes on what stays with me as I learn.

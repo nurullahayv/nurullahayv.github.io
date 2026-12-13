@@ -512,9 +512,9 @@ button.button { font-family: inherit; line-height: inherit; cursor: pointer; }
   margin: 0 0 1.6rem;
 }
 
-/* Açılır özgeçmiş */
-.cv { margin: 0 0 1.4rem; font-size: 0.92rem; }
-.cv summary {
+/* Açılır "Hakkımda" */
+.about { margin: 0 0 1.4rem; font-size: 0.92rem; }
+.about summary {
   cursor: pointer;
   list-style: none;
   display: inline-flex;
@@ -522,8 +522,8 @@ button.button { font-family: inherit; line-height: inherit; cursor: pointer; }
   gap: 0.45rem;
   color: var(--text);
 }
-.cv summary::-webkit-details-marker { display: none; }
-.cv summary::before {
+.about summary::-webkit-details-marker { display: none; }
+.about summary::before {
   content: "+";
   font-family: var(--font-mono);
   color: var(--accent);
@@ -531,27 +531,17 @@ button.button { font-family: inherit; line-height: inherit; cursor: pointer; }
   width: 0.8em;
   transition: transform 0.3s ease;
 }
-.cv[open] summary::before { transform: rotate(45deg); }
-.cv summary:hover { color: var(--accent); }
-.cv-list {
-  list-style: none;
+.about[open] summary::before { transform: rotate(45deg); }
+.about summary:hover { color: var(--accent); }
+.about-body {
   margin: 0.8rem 0 0;
-  padding: 0 0 0 1.25rem;
+  padding-left: 1.25rem;
   border-left: 1px solid var(--border);
-  display: grid;
-  gap: 0.35rem;
+  line-height: 1.7;
   animation: unfold 0.45s ease both;
 }
-.cv-list li { display: flex; gap: 1rem; }
-.cv-when {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  min-width: 5.5rem;
-  padding-top: 0.12rem;
-}
-.cv-when:empty { display: none; }
-.cv-pdf { margin: 0.6rem 0 0 1.25rem; }
+.about-body p { margin: 0 0 0.7rem; }
+.about-body p:last-child { margin-bottom: 0; }
 @keyframes unfold { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
 /* Bağlantı satırı */
@@ -571,8 +561,6 @@ button.button { font-family: inherit; line-height: inherit; cursor: pointer; }
   padding-bottom: 1px;
 }
 .home-links a:hover { color: var(--text); background-size: 100% 1px; }
-.home-links .sep { width: 1px; height: 0.9em; background: var(--border); }
-@media (max-width: 640px) { .home-links .sep { flex-basis: 100%; height: 0; } }
 
 /* Canlı ayraç */
 .wave { display: block; width: 100%; height: 56px; margin: 2.6rem 0 2.2rem; }

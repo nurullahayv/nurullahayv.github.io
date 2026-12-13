@@ -4,7 +4,8 @@
 tr:
   home_url: /
   notes_url: /notes/
-  cv: Özgeçmiş
+  about: Hakkımda
+  back_home: ← Ana sayfa
   email: E-posta
   more: Devamı
   other_lang: en
@@ -63,7 +64,8 @@ tr:
 en:
   home_url: /en/
   notes_url: /en/notes/
-  cv: Curriculum vitae
+  about: About
+  back_home: ← Home
   email: Email
   more: Read more
   other_lang: tr
