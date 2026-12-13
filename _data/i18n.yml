@@ -3,6 +3,11 @@
 
 tr:
   home_url: /
+  notes_url: /notes/
+  about: Hakkımda
+  back_home: ← Ana sayfa
+  email: E-posta
+  more: Devamı
   other_lang: en
   other_lang_label: English
   skip: İçeriğe geç
@@ -58,6 +63,11 @@ tr:
 
 en:
   home_url: /en/
+  notes_url: /en/notes/
+  about: About
+  back_home: ← Home
+  email: Email
+  more: Read more
   other_lang: tr
   other_lang_label: Türkçe
   skip: Skip to content

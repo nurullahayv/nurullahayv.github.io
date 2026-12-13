@@ -2,7 +2,6 @@
 layout: default
 ---
 {%- assign t = site.data.i18n[page.lang] -%}
-{%- if page.lang == "en" -%}{%- assign list_url = "/en/thoughts/" -%}{%- else -%}{%- assign list_url = "/thoughts/" -%}{%- endif -%}
 <article class="prose">
   <header class="page-header">
     <h1 class="page-title">{{ page.title }}</h1>
@@ -14,5 +13,5 @@ layout: default
   {{ content }}
 </article>
 <nav class="post-nav">
-  <a href="{{ list_url | relative_url }}">{{ t.all_thoughts }}</a>
+  <a href="{{ t.home_url | relative_url }}">{{ t.back_home }}</a>
 </nav>
